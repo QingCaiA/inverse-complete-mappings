@@ -1,0 +1,751 @@
+Source scan passed for 21 modules and 89 public theorems.
+$DEPS denotes the pinned package directory, optionally set by INVERSE_DEPS.
+$ git -C $DEPS/mathlib rev-parse HEAD
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+exit 0
+
+$ git -C $DEPS/mathlib status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/plausible rev-parse HEAD
+77e08eddc486491d7b9e470926b3dbe50319451a
+exit 0
+
+$ git -C $DEPS/plausible status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/LeanSearchClient rev-parse HEAD
+25078369972d295301f5a1e53c3e5850cf6d9d4c
+exit 0
+
+$ git -C $DEPS/LeanSearchClient status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/importGraph rev-parse HEAD
+e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+exit 0
+
+$ git -C $DEPS/importGraph status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/proofwidgets rev-parse HEAD
+c4919189477c3221e6a204008998b0d724f49904
+exit 0
+
+$ git -C $DEPS/proofwidgets status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/aesop rev-parse HEAD
+5d50b08dedd7d69b3d9b3176e0d58a23af228884
+exit 0
+
+$ git -C $DEPS/aesop status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/Qq rev-parse HEAD
+fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+exit 0
+
+$ git -C $DEPS/Qq status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/batteries rev-parse HEAD
+f5d04a9c4973d401c8c92500711518f7c656f034
+exit 0
+
+$ git -C $DEPS/batteries status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/Cli rev-parse HEAD
+02dbd02bc00ec4916e99b04b2245b30200e200d0
+exit 0
+
+$ git -C $DEPS/Cli status --porcelain --untracked-files=no
+
+exit 0
+
+$ lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+exit 0
+
+Fresh serial build. $BUILD denotes a new empty directory.
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Green.olean InverseCM/Green.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Wide.olean InverseCM/Wide.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Basic.olean InverseCM/Basic.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Ideals.olean InverseCM/Ideals.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Intrinsic.olean InverseCM/Intrinsic.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Factor.olean InverseCM/Factor.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Chains.olean InverseCM/Chains.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Necessary.olean InverseCM/Necessary.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Layout.olean InverseCM/Layout.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Reserve.olean InverseCM/Reserve.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Anchor.olean InverseCM/Anchor.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Donors.olean InverseCM/Donors.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Transfer.olean InverseCM/Transfer.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Finite.olean InverseCM/Finite.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Infinite.olean InverseCM/Infinite.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Assemble.olean InverseCM/Assemble.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Criterion.olean InverseCM/Criterion.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Results.olean InverseCM/Results.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Reduction.olean InverseCM/Reduction.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM/Example.olean InverseCM/Example.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/InverseCM.olean InverseCM.lean
+exit 0
+$ lean -j1 -DwarningAsError=true Audit.lean
+def InverseCM.HasCM.{u} : {S : Type u} → (S → S → S) → Prop :=
+fun {S} op => ∃ f, Function.Bijective f ∧ Function.Bijective fun x => op x (f x)
+def InverseCM.Local.{u} : {A : Type u} → (A → A → A → Prop) → Prop :=
+fun {A} R => ∃ f p, ∀ (x : A), R x (f x) (p x)
+def InverseCM.Flexible.{u} : {A : Type u} → (A → A → A → Prop) → Prop :=
+fun {A} R =>
+  ∀ (a b : A),
+    ∃ g p i, (∀ (y : A), R (g y) y (p y)) ∧ g i = b ∧ ∀ (y z : A), y ≠ i → z ≠ i → g y = g z → g y ≠ a → y = z
+structure InverseCM.Inverse.{u} (S : Type u) [Semigroup S] : Prop
+number of parameters: 2
+fields:
+  InverseCM.Inverse.regular : ∀ (x : S), ∃ y, x * y * x = x
+  InverseCM.Inverse.commute : ∀ (e f : S), e * e = e → f * f = f → e * f = f * e
+constructor:
+  InverseCM.Inverse.mk.{u} {S : Type u} [Semigroup S] (regular : ∀ (x : S), ∃ y, x * y * x = x)
+    (commute : ∀ (e f : S), e * e = e → f * f = f → e * f = f * e) : InverseCM.Inverse S
+def InverseCM.DClass.{u} : {S : Type u} → [inst : Semigroup S] → InverseCM.Inverse S → Type u :=
+fun {S} [Semigroup S] C => Quotient (InverseCM.dSetoid✝ C)
+def InverseCM.dc.{u} : {S : Type u} → [inst : Semigroup S] → (C : InverseCM.Inverse S) → S → InverseCM.DClass C :=
+fun {S} [Semigroup S] C x => ⟦x⟧
+def InverseCM.Fibre.{u} : {S : Type u} →
+  [inst : Semigroup S] → (C : InverseCM.Inverse S) → InverseCM.DClass C → Type (max 0 u) :=
+fun {S} [Semigroup S] C e => { x // InverseCM.dc C x = e }
+def InverseCM.dPreorder.{u} : {S : Type u} →
+  [inst : Semigroup S] → (C : InverseCM.Inverse S) → Preorder (InverseCM.DClass C) :=
+fun {S} [Semigroup S] C =>
+  { le := fun a b => ∀ (e : S), e * e = e → InverseCM.dc C e = b → ∃ f, f * f = f ∧ InverseCM.dc C f = a ∧ e * f = f,
+    le_refl := ⋯, le_trans := ⋯, lt_iff_le_not_le := ⋯ }
+structure InverseCM.Table.{u} {E : Type u} [Preorder E] (G : E → Type u) : Type u
+number of parameters: 3
+fields:
+  InverseCM.Table.mul : Sigma G → Sigma G → Sigma G
+  InverseCM.Table.left : ∀ (x y : Sigma G), (self.mul x y).fst ≤ x.fst
+  InverseCM.Table.right : ∀ (x y : Sigma G), (self.mul x y).fst ≤ y.fst
+  InverseCM.Table.strict : ∀ {a b : E}, a ≤ b → a ≠ b → Finite (G a) ∨ Finite (G b) → a < b
+  InverseCM.Table.res : {a b : E} → G a → G b → Prop
+  InverseCM.Table.step : ∀ {a b : E}, b < a → ∀ (x : G a), ∃ y, self.res x y
+  InverseCM.Table.trans : ∀ {a b c : E} {x : G a} {y : G b} {z : G c}, self.res x y → self.res y z → self.res x z
+  InverseCM.Table.act : ∀ {a b : E} {x : G a} {v : G b},
+      self.res x v → Finite (G b) → ∀ (y z : G b), self.mul ⟨b, v⟩ ⟨b, y⟩ = ⟨b, z⟩ → self.mul ⟨a, x⟩ ⟨b, y⟩ = ⟨b, z⟩
+  InverseCM.Table.row : ∀ (e : E),
+      Infinite (G e) →
+        ∀ (x : Sigma G),
+          e ≤ x.fst → ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : G e), self.mul x ⟨e, f t⟩ = ⟨e, g t⟩
+  InverseCM.Table.col : ∀ (e : E),
+      Infinite (G e) →
+        ∀ (y : G e),
+          ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : G e), self.mul ⟨e, f t⟩ ⟨e, y⟩ = ⟨e, g t⟩
+  InverseCM.Table.sym : ∀ (e : E),
+      Infinite (G e) →
+        ∀ (z : G e),
+          ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : G e), self.mul ⟨e, f t⟩ ⟨e, g t⟩ = ⟨e, z⟩
+constructor:
+  InverseCM.Table.mk.{u} {E : Type u} [Preorder E] {G : E → Type u} (mul : Sigma G → Sigma G → Sigma G)
+    (left : ∀ (x y : Sigma G), (mul x y).fst ≤ x.fst) (right : ∀ (x y : Sigma G), (mul x y).fst ≤ y.fst)
+    (strict : ∀ {a b : E}, a ≤ b → a ≠ b → Finite (G a) ∨ Finite (G b) → a < b) (res : {a b : E} → G a → G b → Prop)
+    (step : ∀ {a b : E}, b < a → ∀ (x : G a), ∃ y, res x y)
+    (trans : ∀ {a b c : E} {x : G a} {y : G b} {z : G c}, res x y → res y z → res x z)
+    (act :
+      ∀ {a b : E} {x : G a} {v : G b},
+        res x v → Finite (G b) → ∀ (y z : G b), mul ⟨b, v⟩ ⟨b, y⟩ = ⟨b, z⟩ → mul ⟨a, x⟩ ⟨b, y⟩ = ⟨b, z⟩)
+    (row :
+      ∀ (e : E),
+        Infinite (G e) →
+          ∀ (x : Sigma G),
+            e ≤ x.fst → ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : G e), mul x ⟨e, f t⟩ = ⟨e, g t⟩)
+    (col :
+      ∀ (e : E),
+        Infinite (G e) →
+          ∀ (y : G e), ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : G e), mul ⟨e, f t⟩ ⟨e, y⟩ = ⟨e, g t⟩)
+    (sym :
+      ∀ (e : E),
+        Infinite (G e) →
+          ∀ (z : G e),
+            ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : G e), mul ⟨e, f t⟩ ⟨e, g t⟩ = ⟨e, z⟩) :
+    InverseCM.Table G
+def InverseCM.cell.{u} : {E : Type u} →
+  [inst : Preorder E] → {G : E → Type u} → InverseCM.Table G → (e : E) → G e → G e → G e → Prop :=
+fun {E} [Preorder E] {G} T e x y z => T.mul ⟨e, x⟩ ⟨e, y⟩ = ⟨e, z⟩
+def InverseCM.Bad.{u} : {E : Type u} → [inst : Preorder E] → {G : E → Type u} → InverseCM.Table G → E → Prop :=
+fun {E} [Preorder E] {G} T e => Finite (G e) ∧ ¬InverseCM.Local (InverseCM.cell T e)
+def InverseCM.Marked.{u} : {S : Type u} →
+  [inst : Semigroup S] → (C : InverseCM.Inverse S) → InverseCM.DClass C → Prop :=
+fun {S} [Semigroup S] C e => InverseCM.Bad (InverseCM.intrinsic C) e
+def InverseCM.Single.{u} : {S : Type u} →
+  [inst : Semigroup S] → (C : InverseCM.Inverse S) → InverseCM.DClass C → Prop :=
+fun {S} [Semigroup S] C e => ∀ (x y : S), x * x = x → y * y = y → InverseCM.dc C x = e → InverseCM.dc C y = e → x = y
+structure InverseCM.Point.{u} {E : Type u} (G : E → Type u) [(e : E) → One (G e)] : Type u
+number of parameters: 3
+fields:
+  InverseCM.Point.e : E
+  InverseCM.Point.a : G self.e
+  InverseCM.Point.z : ℤ
+  InverseCM.Point.ok : Finite (G self.e) → self.a = 1 ∧ self.z = 0
+constructor:
+  InverseCM.Point.mk.{u} {E : Type u} {G : E → Type u} [(e : E) → One (G e)] (e : E) (a : G e) (z : ℤ)
+    (ok : Finite (G e) → a = 1 ∧ z = 0) : InverseCM.Point G
+def InverseCM.Rise.{u} : {E : Type u} →
+  [inst : Preorder E] →
+    {G : E → Type u} → [inst : (e : E) → One (G e)] → InverseCM.Point G → InverseCM.Point G → Prop :=
+fun {E} [Preorder E] {G} [(e : E) → One (G e)] x y => x.e < y.e ∨ ⟨x.e, x.a⟩ = ⟨y.e, y.a⟩ ∧ x.z < y.z
+def InverseCM.Cover.{u} : {E : Type u} →
+  [inst : Preorder E] → {G : E → Type u} → [inst_1 : (e : E) → One (G e)] → InverseCM.Table G → Prop :=
+fun {E} [Preorder E] {G} [(e : E) → One (G e)] T =>
+  ∃ ι c,
+    Function.Injective c ∧
+      (∀ (i : ι) (n : ℤ), InverseCM.Rise (c (i, n)) (c (i, n + 1))) ∧
+        ∀ (e : E), InverseCM.Bad T e → InverseCM.base G e ∈ Set.range c
+def InverseCM.Through.{u} : {E : Type u} →
+  [inst : Preorder E] → (G : E → Type u) → [inst : (e : E) → One (G e)] → E → Prop :=
+fun {E} [Preorder E] G [(e : E) → One (G e)] e =>
+  ∃ c, InverseCM.base G e ∈ Set.range c ∧ ∀ (n : ℤ), InverseCM.Rise (c n) (c (n + 1))
+def InverseCM.Pass.{u} : {E : Type u} → [inst : Preorder E] → {G : E → Type u} → InverseCM.Table G → Prop :=
+fun {E} [Preorder E] {G} T => ∀ (e : E), InverseCM.Bad T e → InverseCM.Flexible (InverseCM.cell T e)
+structure InverseCM.Layout.{u} {E : Type u} [Preorder E] {G : E → Type u} (T : InverseCM.Table G) : Type (u + 1)
+number of parameters: 4
+fields:
+  InverseCM.Layout.I : Type u
+  InverseCM.Layout.onC : self.I → Set E
+  InverseCM.Layout.small : ∀ (i : self.I), (self.onC i).Countable
+  InverseCM.Layout.chain : ∀ (i : self.I),
+      ∀ a ∈ self.onC i, ∀ b ∈ self.onC i, a = b ∨ a < b ∨ b < a ∨ Infinite (G a) ∧ Infinite (G b)
+  InverseCM.Layout.capacity : ∀ (e : E), Infinite (G e) → Cardinal.mk { i // e ∈ self.onC i } ≤ Cardinal.mk (G e)
+  InverseCM.Layout.unique : ∀ {i j : self.I} {e : E}, Finite (G e) → e ∈ self.onC i → e ∈ self.onC j → i = j
+  InverseCM.Layout.cover : ∀ (e : E), InverseCM.Bad T e → ∃ i, e ∈ self.onC i
+  InverseCM.Layout.up : ∀ (i : self.I) (e : E),
+      Finite (G e) →
+        e ∈ self.onC i →
+          (∃ d ∈ self.onC i, Infinite (G d) ∧ e < d) ∨ {d | d ∈ self.onC i ∧ Finite (G d) ∧ e < d}.Infinite
+  InverseCM.Layout.down : ∀ (i : self.I) (e : E),
+      Finite (G e) →
+        e ∈ self.onC i →
+          (∃ d ∈ self.onC i, Infinite (G d) ∧ d < e) ∨ {d | d ∈ self.onC i ∧ Finite (G d) ∧ d < e}.Infinite
+constructor:
+  InverseCM.Layout.mk.{u} {E : Type u} [Preorder E] {G : E → Type u} {T : InverseCM.Table G} (I : Type u)
+    (onC : I → Set E) (small : ∀ (i : I), (onC i).Countable)
+    (chain : ∀ (i : I), ∀ a ∈ onC i, ∀ b ∈ onC i, a = b ∨ a < b ∨ b < a ∨ Infinite (G a) ∧ Infinite (G b))
+    (capacity : ∀ (e : E), Infinite (G e) → Cardinal.mk { i // e ∈ onC i } ≤ Cardinal.mk (G e))
+    (unique : ∀ {i j : I} {e : E}, Finite (G e) → e ∈ onC i → e ∈ onC j → i = j)
+    (cover : ∀ (e : E), InverseCM.Bad T e → ∃ i, e ∈ onC i)
+    (up :
+      ∀ (i : I) (e : E),
+        Finite (G e) →
+          e ∈ onC i → (∃ d ∈ onC i, Infinite (G d) ∧ e < d) ∨ {d | d ∈ onC i ∧ Finite (G d) ∧ e < d}.Infinite)
+    (down :
+      ∀ (i : I) (e : E),
+        Finite (G e) →
+          e ∈ onC i → (∃ d ∈ onC i, Infinite (G d) ∧ d < e) ∨ {d | d ∈ onC i ∧ Finite (G d) ∧ d < e}.Infinite) :
+    InverseCM.Layout T
+def InverseCM.Rich.{u} : {E : Type u} →
+  [inst : Preorder E] → {G : E → Type u} → InverseCM.Table G → (e : E) → Set (G e) → Prop :=
+fun {E} [Preorder E] {G} T e s =>
+  (∀ (y : G e),
+      ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : G e), f t ∈ s ∧ InverseCM.cell T e (f t) y (g t)) ∧
+    ∀ (z : G e),
+      ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : G e), f t ∈ s ∧ InverseCM.cell T e (f t) (g t) z
+def InverseCM.intrinsic.{u} : {S : Type u} →
+  [inst : Semigroup S] → (C : InverseCM.Inverse S) → InverseCM.Table (InverseCM.Fibre C) :=
+fun {S} [Semigroup S] C =>
+  { mul := fun x y => (InverseCM.decode C).symm (↑x.snd * ↑y.snd), left := ⋯, right := ⋯, strict := ⋯,
+    res := fun {a b} => InverseCM.restricts C, step := ⋯, trans := ⋯, act := ⋯, row := ⋯, col := ⋯, sym := ⋯ }
+def InverseCM.restricts.{u} : {S : Type u} →
+  [inst : Semigroup S] →
+    (C : InverseCM.Inverse S) → {a b : InverseCM.DClass C} → InverseCM.Fibre C a → InverseCM.Fibre C b → Prop :=
+fun {S} [Semigroup S] C {a b} x v => ∃ e, e * e = e ∧ ↑v = ↑x * e
+def InverseCM.cutMul.{u} : {S : Type u} →
+  [inst : Semigroup S] →
+    (C : InverseCM.Inverse S) →
+      (e : InverseCM.DClass C) →
+        Option (InverseCM.Fibre C e) → Option (InverseCM.Fibre C e) → Option (InverseCM.Fibre C e) :=
+fun {S} [Semigroup S] C e x y =>
+  x.elim none fun u => y.elim none fun v => if h : InverseCM.dc C (↑u * ↑v) = e then some ⟨↑u * ↑v, h⟩ else none
+def InverseCM.cutClass.{u} : {S : Type u} →
+  [inst : Semigroup S] →
+    (C : InverseCM.Inverse S) →
+      (e : InverseCM.DClass C) → [inst_1 : Finite (InverseCM.Fibre C e)] → InverseCM.DClass ⋯ :=
+fun {S} [Semigroup S] C e [Finite (InverseCM.Fibre C e)] => InverseCM.dc ⋯ (some 1)
+def InverseCM.Twin : Type :=
+Option (ℕ × Bool × Bool × Bool)
+def InverseCM.twinE : InverseCM.IdemLevel InverseCM.Twin :=
+{ elem := some (0, false, false, false), ok := InverseCM.twinE._proof_18 }
+def InverseCM.FixedAt.{u} : {S : Type u} →
+  [inst : Semigroup S] → InverseCM.Inverse S → InverseCM.IdemLevel S → Type (max 0 u) :=
+fun {S} [Semigroup S] C e => { x // InverseCM.src C x = e.elem ∧ InverseCM.tgt C x = e.elem }
+def InverseCM.fixedOp.{u} : {S : Type u} →
+  [inst : Semigroup S] →
+    (C : InverseCM.Inverse S) →
+      (e : InverseCM.IdemLevel S) → InverseCM.FixedAt C e → InverseCM.FixedAt C e → InverseCM.FixedAt C e :=
+fun {S} [Semigroup S] C e x y =>
+  let_fun h := ⋯;
+  ⟨↑x * ↑y, ⋯⟩
+def InverseCM.fixedGroup.{u} : {S : Type u} →
+  [inst : Semigroup S] → (C : InverseCM.Inverse S) → (e : InverseCM.IdemLevel S) → Group (InverseCM.FixedAt C e) :=
+fun {S} [Semigroup S] C e =>
+  { mul := InverseCM.fixedOp C e, mul_assoc := ⋯, one := 1, one_mul := ⋯, mul_one := ⋯, npow_zero := ⋯, npow_succ := ⋯,
+    inv := fun x => ⟨InverseCM.back C ↑x, ⋯⟩, div_eq_mul_inv := ⋯, zpow_zero' := ⋯, zpow_succ' := ⋯, zpow_neg' := ⋯,
+    inv_mul_cancel := ⋯ }
+def InverseCM.IdemCover.{u} : {S : Type u} → [inst : Semigroup S] → InverseCM.Inverse S → Prop :=
+fun {S} [Semigroup S] C =>
+  ∃ ι c,
+    Function.Injective c ∧
+      (∀ (i : ι) (n : ℤ), InverseCM.Rise (c (i, n)) (c (i, n + 1))) ∧
+        ∀ (e : InverseCM.IdemLevel S),
+          Finite (InverseCM.FixedAt C e) →
+            ¬InverseCM.HasCM (InverseCM.fixedOp C e) → InverseCM.base (InverseCM.FixedAt C) e ∈ Set.range c
+InverseCM.anchors.{u} {E : Type u} [Preorder E] (B : Set E) (X : E → Type u) [∀ (b : E), Nonempty (X b)]
+  (fin : ∀ b ∈ B, Finite (X b)) (R : {a b : E} → X a → X b → Prop)
+  (step : ∀ a ∈ B, ∀ b ∈ B, b < a → ∀ (x : X a), ∃ y, R x y)
+  (tr : ∀ {a b c : E} {x : X a} {y : X b} {z : X c}, R x y → R y z → R x z)
+  (chain : ∀ a ∈ B, ∀ b ∈ B, a = b ∨ a < b ∨ b < a) : ∃ d, ∀ a ∈ B, ∀ b ∈ B, b < a → R (d a) (d b)
+'InverseCM.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.sufficient.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] (T : InverseCM.Table G)
+  (flex : ∀ (e : E), Finite (G e) → InverseCM.Flexible (InverseCM.cell T e)) (h : InverseCM.Cover T) :
+  InverseCM.HasCM T.mul
+'InverseCM.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.local_flexible.{u} {A : Type u} {R : A → A → A → Prop} (h : InverseCM.Local R) : InverseCM.Flexible R
+'InverseCM.local_flexible' depends on axioms: [Quot.sound]
+InverseCM.finite_point.{u} {E : Type u} {G : E → Type u} [(e : E) → One (G e)] (x : InverseCM.Point G)
+  (h : Finite (G x.e)) : x = InverseCM.base G x.e
+'InverseCM.finite_point' does not depend on any axioms
+InverseCM.rise_le.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] {x y : InverseCM.Point G}
+  (h : InverseCM.Rise x y) : x.e ≤ y.e
+'InverseCM.rise_le' does not depend on any axioms
+InverseCM.rise_irr.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] (x : InverseCM.Point G) :
+  ¬InverseCM.Rise x x
+'InverseCM.rise_irr' depends on axioms: [propext]
+InverseCM.rise_trans.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] {x y z : InverseCM.Point G}
+  (h : InverseCM.Rise x y) (k : InverseCM.Rise y z) : InverseCM.Rise x z
+'InverseCM.rise_trans' depends on axioms: [propext]
+InverseCM.countable_rising_perm.{u} {α : Type u} [Countable α] (R : α → α → Prop) (irr : ∀ (a : α), ¬R a a)
+  (tr : ∀ {a b c : α}, R a b → R b c → R a c) (up : ∀ (a : α), ∃ b, R a b) (down : ∀ (a : α), ∃ b, R b a) :
+  ∃ p, ∀ (a : α), R a (p a)
+'InverseCM.countable_rising_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.countable_components.{u} {α : Type u} (u d : α → α) (cu : ∀ (b : α), {a | u a = b}.Countable)
+  (cd : ∀ (b : α), {a | d a = b}.Countable) :
+  ∃ ι c, (∀ (a : α), c (u a) = c a) ∧ (∀ (a : α), c (d a) = c a) ∧ ∀ (i : ι), {a | c a = i}.Countable
+'InverseCM.countable_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.rising_perm.{u} {α : Type u} (R : α → α → Prop) (irr : ∀ (a : α), ¬R a a)
+  (tr : ∀ {a b c : α}, R a b → R b c → R a c) (u d : α → α) (hu : ∀ (a : α), R a (u a)) (hd : ∀ (a : α), R (d a) a)
+  (cu : ∀ (b : α), {a | u a = b}.Countable) (cd : ∀ (b : α), {a | d a = b}.Countable) : ∃ p, ∀ (a : α), R a (p a)
+'InverseCM.rising_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.rising_perm_iff_chains.{u} {α : Type u} (R : α → α → Prop) (irr : ∀ (a : α), ¬R a a)
+  (tr : ∀ {a b c : α}, R a b → R b c → R a c) :
+  (∃ p, ∀ (a : α), R a (p a)) ↔ ∃ ι c, ∀ (i : ι) (n : ℤ), R (c (i, n)) (c (i, n + 1))
+'InverseCM.rising_perm_iff_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.countable_cover_iff.{u} {α : Type u} (R : α → α → Prop) (irr : ∀ (a : α), ¬R a a)
+  (tr : ∀ {a b c : α}, R a b → R b c → R a c) (s : Set α) (hs : s.Countable) :
+  (∃ t, s ⊆ t ∧ ∃ p, ∀ (a : ↑t), R ↑a ↑(p a)) ↔ ∀ x ∈ s, ∃ c, x ∈ Set.range c ∧ ∀ (n : ℤ), R (c n) (c (n + 1))
+'InverseCM.countable_cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.criterion.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] (T : InverseCM.Table G)
+  (h : InverseCM.Pass T) : InverseCM.HasCM T.mul ↔ InverseCM.Cover T
+'InverseCM.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.invariance.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] (T U : InverseCM.Table G)
+  (ht : InverseCM.Pass T) (hu : InverseCM.Pass U) (h : ∀ (e : E), InverseCM.Bad T e ↔ InverseCM.Bad U e) :
+  InverseCM.HasCM T.mul ↔ InverseCM.HasCM U.mul
+'InverseCM.invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.countable_bad.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] (T : InverseCM.Table G)
+  (hp : InverseCM.Pass T) (hc : {e | InverseCM.Bad T e}.Countable) :
+  InverseCM.HasCM T.mul ↔ ∀ (e : E), InverseCM.Bad T e → InverseCM.Through G e
+'InverseCM.countable_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.countable_finite.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] [Countable E]
+  [∀ (e : E), Finite (G e)] (T : InverseCM.Table G) (hp : InverseCM.Pass T) :
+  InverseCM.HasCM T.mul ↔ ∀ (e : E), InverseCM.Bad T e → ∃ c, e ∈ Set.range c ∧ StrictMono c
+'InverseCM.countable_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.through_between.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] {a b e : E}
+  (ha : Infinite (G a)) (hb : Infinite (G b)) (l : a < e) (r : e < b) : InverseCM.Through G e
+'InverseCM.through_between' depends on axioms: [propext, Quot.sound]
+InverseCM.finite_levels.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] [Finite E]
+  (T : InverseCM.Table G) (hp : InverseCM.Pass T) :
+  InverseCM.HasCM T.mul ↔ ∀ (e : E), InverseCM.Bad T e → ∃ a b, Infinite (G a) ∧ Infinite (G b) ∧ a < e ∧ e < b
+'InverseCM.finite_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.zones.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] (T : InverseCM.Table G)
+  (L : InverseCM.Layout T) :
+  ∃ A,
+    (∀ (i : L.I), (A i).Countable) ∧
+      (∀ (i j : L.I), ∀ x ∈ A i, x ∈ A j → i = j) ∧
+        (∀ (i : L.I) (x : Sigma G), Finite (G x.fst) → (x ∈ A i ↔ x.fst ∈ L.onC i)) ∧
+          (∀ (e : E), Infinite (G e) → InverseCM.Rich T e {x | ∀ (i : L.I), ⟨e, x⟩ ∉ A i}) ∧
+            ∀ (i : L.I),
+              ∃ d,
+                ∀ b ∈ InverseCM.part L i,
+                  {x | x ∈ A i ∧ b < x.fst ∧ (Finite (G x.fst) → x.snd = d x.fst) ∧ T.res x.snd (d b)}.Infinite
+'InverseCM.zones' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.twinInverse : InverseCM.Inverse InverseCM.Twin
+'InverseCM.twinInverse' depends on axioms: [propext, Quot.sound]
+InverseCM.twin_counterexample :
+  Countable InverseCM.Twin ∧
+    Infinite InverseCM.Twin ∧
+      (InverseCM.HasCM fun x y => x * y) ∧
+        (∃ x, InverseCM.twinE.elem * x ≠ x * InverseCM.twinE.elem) ∧
+          (∀ (f : InverseCM.Twin),
+              f * f = f → InverseCM.twinE.elem * f = InverseCM.twinE.elem → f = InverseCM.twinE.elem) ∧
+            Finite (InverseCM.FixedAt InverseCM.twinInverse InverseCM.twinE) ∧
+              ¬InverseCM.HasCM (InverseCM.fixedOp InverseCM.twinInverse InverseCM.twinE) ∧
+                ¬InverseCM.IdemCover InverseCM.twinInverse
+'InverseCM.twin_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.twin_unmarked (e : InverseCM.DClass InverseCM.twinInverse) : ¬InverseCM.Marked InverseCM.twinInverse e
+'InverseCM.twin_unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.cut_some.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (e : InverseCM.DClass C)
+  (x y z : InverseCM.Fibre C e) : InverseCM.cutMul C e (some x) (some y) = some z ↔ ↑x * ↑y = ↑z
+'InverseCM.cut_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.cut_inverse.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (e : InverseCM.DClass C)
+  [Finite (InverseCM.Fibre C e)] : InverseCM.Inverse (Option (InverseCM.Fibre C e))
+'InverseCM.cut_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.cut_class.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (e : InverseCM.DClass C)
+  [Finite (InverseCM.Fibre C e)] (x : Option (InverseCM.Fibre C e)) :
+  InverseCM.dc ⋯ x = InverseCM.cutClass C e ↔ x ≠ none
+'InverseCM.cut_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.cut_cell.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (e : InverseCM.DClass C)
+  [Finite (InverseCM.Fibre C e)] (x y z : InverseCM.Fibre C e) :
+  InverseCM.cell (InverseCM.intrinsic C) e x y z ↔
+    InverseCM.cell (InverseCM.intrinsic ⋯) (InverseCM.cutClass C e) ((InverseCM.cutEquiv C e) x)
+      ((InverseCM.cutEquiv C e) y) ((InverseCM.cutEquiv C e) z)
+'InverseCM.cut_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.pull_flexible.{u} {A B : Type u} {R : A → A → A → Prop} {T : B → B → B → Prop} (u : A ≃ B)
+  (h : ∀ (x y z : A), R x y z ↔ T (u x) (u y) (u z)) (k : InverseCM.Flexible T) : InverseCM.Flexible R
+'InverseCM.pull_flexible' depends on axioms: [propext, Quot.sound]
+InverseCM.zero_reduction.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (finiteCase :
+    ∀ (A : Type u) [inst : Semigroup A] [inst_1 : Finite A] (D : InverseCM.Inverse A) (q : InverseCM.DClass D) (z : A),
+      (∀ (x : A), z * x = z ∧ x * z = z) →
+        (∀ (x : A), InverseCM.dc D x = q ↔ x ≠ z) → InverseCM.Flexible (InverseCM.cell (InverseCM.intrinsic D) q))
+  (e : InverseCM.DClass C) (he : Finite (InverseCM.Fibre C e)) :
+  InverseCM.Flexible (InverseCM.cell (InverseCM.intrinsic C) e)
+'InverseCM.zero_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.finite_reduction.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (finiteCase :
+    ∀ (A : Type u) [inst : Semigroup A] [inst_1 : Finite A] (D : InverseCM.Inverse A) (q : InverseCM.DClass D),
+      InverseCM.Flexible (InverseCM.cell (InverseCM.intrinsic D) q))
+  (e : InverseCM.DClass C) (he : Finite (InverseCM.Fibre C e)) :
+  InverseCM.Flexible (InverseCM.cell (InverseCM.intrinsic C) e)
+'InverseCM.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.finitePlacement.{u} {E : Type u} [Preorder E] {G : E → Type u} (T : InverseCM.Table G) (B : Set E)
+  (A : Set (Sigma G)) (M : Sigma G → Prop) (cb : B.Countable) (ca : A.Countable) (fin : ∀ b ∈ B, Finite (G b))
+  (inside : ∀ (x : Sigma G), x.fst ∈ B → x ∈ A) (flex : ∀ b ∈ B, InverseCM.Flexible (InverseCM.cell T b))
+  (d : (e : E) → G e)
+  (supply : ∀ b ∈ B, {x | x ∈ A ∧ b < x.fst ∧ (Finite (G x.fst) → x.snd = d x.fst) ∧ T.res x.snd (d b)}.Infinite)
+  (lower : ∀ r ∈ A, M r → {b | b ∈ B ∧ b < r.fst}.Infinite) :
+  ∃ f p,
+    (Function.Injective fun w => f w.fst w.snd) ∧
+      (∀ (b : ↑B) (y : G ↑b), f b y ∈ A ∧ T.mul (f b y) ⟨↑b, y⟩ = ⟨↑b, (p b) y⟩) ∧ ∀ r ∈ A, M r → ∃ b y, f b y = r
+'InverseCM.finitePlacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.tgt_mul.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x : S) : InverseCM.tgt C x * x = x
+'InverseCM.tgt_mul' depends on axioms: [Classical.choice]
+InverseCM.mul_src.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x : S) : x * InverseCM.src C x = x
+'InverseCM.mul_src' depends on axioms: [Classical.choice]
+InverseCM.src_idem.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x : S) :
+  InverseCM.src C x * InverseCM.src C x = InverseCM.src C x
+'InverseCM.src_idem' depends on axioms: [Classical.choice]
+InverseCM.tgt_idem.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x : S) :
+  InverseCM.tgt C x * InverseCM.tgt C x = InverseCM.tgt C x
+'InverseCM.tgt_idem' depends on axioms: [Classical.choice]
+InverseCM.src_eq.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {x e : S} (h : x * e = x)
+  (k : ∃ y, y * x = e) : InverseCM.src C x = e
+'InverseCM.src_eq' depends on axioms: [Classical.choice]
+InverseCM.tgt_eq.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {x e : S} (h : e * x = x)
+  (k : ∃ y, x * y = e) : InverseCM.tgt C x = e
+'InverseCM.tgt_eq' depends on axioms: [Classical.choice]
+InverseCM.src_of_idem.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {e : S} (h : e * e = e) :
+  InverseCM.src C e = e
+'InverseCM.src_of_idem' depends on axioms: [Classical.choice]
+InverseCM.tgt_of_idem.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {e : S} (h : e * e = e) :
+  InverseCM.tgt C e = e
+'InverseCM.tgt_of_idem' depends on axioms: [Classical.choice]
+InverseCM.src_back.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x : S) :
+  InverseCM.src C (InverseCM.back C x) = InverseCM.tgt C x
+'InverseCM.src_back' depends on axioms: [Classical.choice]
+InverseCM.tgt_back.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x : S) :
+  InverseCM.tgt C (InverseCM.back C x) = InverseCM.src C x
+'InverseCM.tgt_back' depends on axioms: [Classical.choice]
+InverseCM.back_back.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x : S) :
+  InverseCM.back C (InverseCM.back C x) = x
+'InverseCM.back_back' depends on axioms: [Classical.choice]
+InverseCM.src_comp.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {x y : S}
+  (h : InverseCM.src C x = InverseCM.tgt C y) : InverseCM.src C (x * y) = InverseCM.src C y
+'InverseCM.src_comp' depends on axioms: [Classical.choice]
+InverseCM.tgt_comp.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {x y : S}
+  (h : InverseCM.src C x = InverseCM.tgt C y) : InverseCM.tgt C (x * y) = InverseCM.tgt C x
+'InverseCM.tgt_comp' depends on axioms: [Classical.choice]
+InverseCM.src_restrict.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {x e : S} (he : e * e = e)
+  (h : InverseCM.src C x * e = e) : InverseCM.src C (x * e) = e
+'InverseCM.src_restrict' depends on axioms: [Classical.choice]
+InverseCM.dc_surj.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) : Function.Surjective (InverseCM.dc C)
+'InverseCM.dc_surj' depends on axioms: [Classical.choice]
+InverseCM.bridge.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {x y : S}
+  (h : InverseCM.dc C x = InverseCM.dc C y) :
+  ∃ z, InverseCM.tgt C z = InverseCM.tgt C x ∧ InverseCM.src C z = InverseCM.src C y
+'InverseCM.bridge' depends on axioms: [propext, Classical.choice]
+InverseCM.dc_of_src.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {x y : S}
+  (h : InverseCM.src C x = InverseCM.src C y) : InverseCM.dc C x = InverseCM.dc C y
+'InverseCM.dc_of_src' depends on axioms: [Classical.choice, Quot.sound]
+InverseCM.dc_of_tgt.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {x y : S}
+  (h : InverseCM.tgt C x = InverseCM.tgt C y) : InverseCM.dc C x = InverseCM.dc C y
+'InverseCM.dc_of_tgt' depends on axioms: [Classical.choice, Quot.sound]
+InverseCM.dc_src.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x : S) :
+  InverseCM.dc C (InverseCM.src C x) = InverseCM.dc C x
+'InverseCM.dc_src' depends on axioms: [Classical.choice, Quot.sound]
+InverseCM.dc_tgt.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x : S) :
+  InverseCM.dc C (InverseCM.tgt C x) = InverseCM.dc C x
+'InverseCM.dc_tgt' depends on axioms: [Classical.choice, Quot.sound]
+InverseCM.dc_back.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x : S) :
+  InverseCM.dc C (InverseCM.back C x) = InverseCM.dc C x
+'InverseCM.dc_back' depends on axioms: [Classical.choice, Quot.sound]
+InverseCM.below_src.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {b : InverseCM.DClass C} {x : S}
+  (h : b ≤ InverseCM.dc C x) : ∃ e, e * e = e ∧ InverseCM.dc C e = b ∧ InverseCM.src C x * e = e
+'InverseCM.below_src' depends on axioms: [Classical.choice, Quot.sound]
+InverseCM.dc_le.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {e f : S} (he : e * e = e) (hf : f * f = f)
+  (h : e * f = f) : InverseCM.dc C f ≤ InverseCM.dc C e
+'InverseCM.dc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.dc_mul_left.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x y : S) :
+  InverseCM.dc C (x * y) ≤ InverseCM.dc C x
+'InverseCM.dc_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.dc_mul_right.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x y : S) :
+  InverseCM.dc C (x * y) ≤ InverseCM.dc C y
+'InverseCM.dc_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.finite_idem_eq.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {e f : S} (he : e * e = e)
+  (hf : f * f = f) (ef : e * f = f) (hd : InverseCM.dc C f = InverseCM.dc C e)
+  (fin : Finite { x // InverseCM.dc C x = InverseCM.dc C e }) : e = f
+'InverseCM.finite_idem_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.finite_strict.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {a b : InverseCM.DClass C} (h : a ≤ b)
+  (ne : a ≠ b) (hf : Finite { x // InverseCM.dc C x = a } ∨ Finite { x // InverseCM.dc C x = b }) : a < b
+'InverseCM.finite_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.finite_comp.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {x y : S}
+  (h : InverseCM.dc C (x * y) = InverseCM.dc C y) (hf : Finite { z // InverseCM.dc C z = InverseCM.dc C y }) :
+  InverseCM.src C x * y = y
+'InverseCM.finite_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.back_unique.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) {x y : S} (hx : x * y * x = x)
+  (hy : y * x * y = y) : InverseCM.back C x = y
+'InverseCM.back_unique' depends on axioms: [Classical.choice]
+InverseCM.dc_eq_iff.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x y : S) :
+  InverseCM.dc C x = InverseCM.dc C y ↔ ∃ z a b c d, x * a = z ∧ z * b = x ∧ c * z = y ∧ d * y = z
+'InverseCM.dc_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.dc_le_iff.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x y : S) :
+  InverseCM.dc C x ≤ InverseCM.dc C y ↔ ∃ a b, x = a * y * b
+'InverseCM.dc_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.dc_eq_ideals.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x y : S) :
+  InverseCM.dc C x = InverseCM.dc C y ↔
+    ∃ z, InverseCM.rightIdeal x = InverseCM.rightIdeal z ∧ InverseCM.leftIdeal z = InverseCM.leftIdeal y
+'InverseCM.dc_eq_ideals' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.dc_le_ideals.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (x y : S) :
+  InverseCM.dc C x ≤ InverseCM.dc C y ↔ InverseCM.twoSidedIdeal x ⊆ InverseCM.twoSidedIdeal y
+'InverseCM.dc_le_ideals' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.infinite_matching.{u} {α : Type u} [Infinite α] (R : α → α → α → Prop)
+  (hx : ∀ (x : α), ∃ g h, Function.Injective g ∧ Function.Injective h ∧ ∀ (t : α), R x (g t) (h t))
+  (hy : ∀ (y : α), ∃ f h, Function.Injective f ∧ Function.Injective h ∧ ∀ (t : α), R (f t) y (h t))
+  (hz : ∀ (z : α), ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : α), R (f t) (g t) z) :
+  ∃ f g, Function.Bijective f ∧ Function.Bijective g ∧ ∀ (x : α), R x (f x) (g x)
+'InverseCM.infinite_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.infinitePlacement.{u} {E : Type u} [Preorder E] {G : E → Type u} (T : InverseCM.Table G) (e : E)
+  [Infinite (G e)] (s : Set (Sigma G)) (upper : ∀ r ∈ s, e ≤ r.fst) (size : Cardinal.mk ↑s ≤ Cardinal.mk (G e))
+  (keep : InverseCM.Rich T e {x | ⟨e, x⟩ ∈ s}) :
+  ∃ f p, Function.Injective f ∧ Set.range f = s ∧ ∀ (y : G e), T.mul (f y) ⟨e, y⟩ = ⟨e, p y⟩
+'InverseCM.infinitePlacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.intrinsic_cell.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (e : InverseCM.DClass C)
+  (x y z : InverseCM.Fibre C e) : InverseCM.cell (InverseCM.intrinsic C) e x y z ↔ ↑x * ↑y = ↑z
+'InverseCM.intrinsic_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.intrinsic_cm.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) :
+  (InverseCM.HasCM fun x y => x * y) ↔ InverseCM.HasCM (InverseCM.intrinsic C).mul
+'InverseCM.intrinsic_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.single_flexible.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (e : InverseCM.DClass C)
+  (h : ∀ (x y : InverseCM.Fibre C e), InverseCM.src C ↑x = InverseCM.tgt C ↑y) :
+  InverseCM.Flexible (InverseCM.cell (InverseCM.intrinsic C) e)
+'InverseCM.single_flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.layout_of_cover.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] {T : InverseCM.Table G}
+  (h : InverseCM.Cover T) : Nonempty (InverseCM.Layout T)
+'InverseCM.layout_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.necessary.{u} {E : Type u} [Preorder E] {G : E → Type u} [(e : E) → One (G e)] (T : InverseCM.Table G) :
+  InverseCM.HasCM T.mul → InverseCM.Cover T
+'InverseCM.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.through_required.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (h : InverseCM.HasCM fun x y => x * y) (e : InverseCM.DClass C) (he : InverseCM.Marked C e) :
+  InverseCM.Through (InverseCM.Fibre C) e
+'InverseCM.through_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.from_finite.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (test :
+    ∀ (A : Type u) [inst : Semigroup A] [inst_1 : Finite A] (D : InverseCM.Inverse A) (q : InverseCM.DClass D) (z : A),
+      (∀ (x : A), z * x = z ∧ x * z = z) →
+        (∀ (x : A), InverseCM.dc D x = q ↔ x ≠ z) →
+          InverseCM.Marked D q →
+            ¬InverseCM.Single D q → InverseCM.Flexible (InverseCM.cell (InverseCM.intrinsic D) q)) :
+  (InverseCM.HasCM fun x y => x * y) ↔ InverseCM.Cover (InverseCM.intrinsic C)
+'InverseCM.from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.finite_obstruction.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (cov : InverseCM.Cover (InverseCM.intrinsic C)) (no : ¬InverseCM.HasCM fun x y => x * y) :
+  ∃ A x,
+    ∃ (_ : Finite A) (D : InverseCM.Inverse A),
+      ∃ q z,
+        (∀ (x_2 : A), z * x_2 = z ∧ x_2 * z = z) ∧
+          (∀ (x_2 : A), InverseCM.dc D x_2 = q ↔ x_2 ≠ z) ∧
+            InverseCM.Marked D q ∧
+              ¬InverseCM.Single D q ∧ ¬InverseCM.Flexible (InverseCM.cell (InverseCM.intrinsic D) q)
+'InverseCM.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.rich_mono.{u} {E : Type u} [Preorder E] {G : E → Type u} (T : InverseCM.Table G) {e : E} {s t : Set (G e)}
+  (h : InverseCM.Rich T e s) (sub : s ⊆ t) : InverseCM.Rich T e t
+'InverseCM.rich_mono' does not depend on any axioms
+InverseCM.split_rows.{u} {E : Type u} [Preorder E] {G : E → Type u} (T : InverseCM.Table G) (e : E)
+  (he : Infinite (G e)) : ∃ k, Function.Injective k ∧ InverseCM.Rich T e (Set.range k)ᶜ
+'InverseCM.split_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.marked_iff.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (e : InverseCM.DClass C) :
+  InverseCM.Marked C e ↔ Finite (InverseCM.Fibre C e) ∧ ¬∃ f p, ∀ (x : InverseCM.Fibre C e), ↑x * ↑(f x) = ↑(p x)
+'InverseCM.marked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.inverse_necessary.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) :
+  (InverseCM.HasCM fun x y => x * y) → InverseCM.Cover (InverseCM.intrinsic C)
+'InverseCM.inverse_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.inverse_iff.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (h :
+    ∀ (e : InverseCM.DClass C), InverseCM.Marked C e → InverseCM.Flexible (InverseCM.cell (InverseCM.intrinsic C) e)) :
+  (InverseCM.HasCM fun x y => x * y) ↔ InverseCM.Cover (InverseCM.intrinsic C)
+'InverseCM.inverse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.single_pass.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (h : ∀ (e : InverseCM.DClass C), InverseCM.Marked C e → InverseCM.Single C e) : InverseCM.Pass (InverseCM.intrinsic C)
+'InverseCM.single_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.single_bad_iff.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (h : ∀ (e : InverseCM.DClass C), InverseCM.Marked C e → InverseCM.Single C e) :
+  (InverseCM.HasCM fun x y => x * y) ↔ InverseCM.Cover (InverseCM.intrinsic C)
+'InverseCM.single_bad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.central_single.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (h : ∀ (e : S), e * e = e → ∀ (x : S), e * x = x * e) (e : InverseCM.DClass C) : InverseCM.Single C e
+'InverseCM.central_single' depends on axioms: [propext, Classical.choice]
+InverseCM.no_marks.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (h : ∀ (e : InverseCM.DClass C), ¬InverseCM.Marked C e) : InverseCM.HasCM fun x y => x * y
+'InverseCM.no_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.all_infinite.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (h : ∀ (e : InverseCM.DClass C), Infinite (InverseCM.Fibre C e)) : InverseCM.HasCM fun x y => x * y
+'InverseCM.all_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.inverse_countable.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S)
+  (h : InverseCM.Pass (InverseCM.intrinsic C)) (hc : {e | InverseCM.Marked C e}.Countable) :
+  (InverseCM.HasCM fun x y => x * y) ↔
+    ∀ (e : InverseCM.DClass C), InverseCM.Marked C e → InverseCM.Through (InverseCM.Fibre C) e
+'InverseCM.inverse_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.inverse_finite.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) [Finite (InverseCM.DClass C)]
+  (h : InverseCM.Pass (InverseCM.intrinsic C)) :
+  (InverseCM.HasCM fun x y => x * y) ↔
+    ∀ (e : InverseCM.DClass C),
+      InverseCM.Marked C e → ∃ a b, Infinite (InverseCM.Fibre C a) ∧ Infinite (InverseCM.Fibre C b) ∧ a < e ∧ e < b
+'InverseCM.inverse_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.place.{u} {B R : Type u} [Countable B] [Countable R] (X : B → Type u) [∀ (b : B), Finite (X b)] (M : R → Prop)
+  (T : (b : B) → R → X b → X b → Prop) (lock : B → R → Prop) (unique : ∀ (b c : B) (r : R), lock b r → lock c r → b = c)
+  (fill :
+    ∀ (b : B) (s : Set R),
+      s.Finite →
+        (∀ r ∈ s, ¬lock b r) →
+          ∃ f p, Function.Injective f ∧ ∀ (y : X b), f y ∉ s ∧ T b (f y) y (p y) ∧ ∀ (c : B), lock c (f y) → c = b)
+  (absorb :
+    ∀ (r : R),
+      M r →
+        ∀ (s : Set R) (t : Set B),
+          s.Finite →
+            t.Finite →
+              r ∉ s →
+                ∃ b ∉ t,
+                  ∃ f p,
+                    Function.Injective f ∧
+                      (∀ (y : X b), f y ∉ s ∧ T b (f y) y (p y) ∧ ∀ (c : B), lock c (f y) → c = b ∨ f y = r) ∧
+                        r ∈ Set.range f) :
+  ∃ f p,
+    (Function.Injective fun w => f w.fst w.snd) ∧
+      (∀ (b : B) (y : X b), T b (f b y) y ((p b) y)) ∧ ∀ (r : R), M r → ∃ b y, f b y = r
+'InverseCM.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.wide_row.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (e : InverseCM.DClass C)
+  (hi : Infinite (InverseCM.Fibre C e)) (x : S) (h : e ≤ InverseCM.dc C x) :
+  ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : InverseCM.Fibre C e), x * ↑(f t) = ↑(g t)
+'InverseCM.wide_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.wide_col.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (e : InverseCM.DClass C)
+  (hi : Infinite (InverseCM.Fibre C e)) (y : InverseCM.Fibre C e) :
+  ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : InverseCM.Fibre C e), ↑(f t) * ↑y = ↑(g t)
+'InverseCM.wide_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+InverseCM.wide_sym.{u} {S : Type u} [Semigroup S] (C : InverseCM.Inverse S) (e : InverseCM.DClass C)
+  (hi : Infinite (InverseCM.Fibre C e)) (z : InverseCM.Fibre C e) :
+  ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : InverseCM.Fibre C e), ↑(f t) * ↑(g t) = ↑z
+'InverseCM.wide_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS transitive axiom audit for 386 declarations, union [Quot.sound, propext, Classical.choice]
+exit 0
+
+$ lean -j1 -DwarningAsError=true --run Replay.lean
+InverseCM.Green  53 declarations
+InverseCM.Wide  6 declarations
+InverseCM.Basic  55 declarations
+InverseCM.Ideals  8 declarations
+InverseCM.Intrinsic  22 declarations
+InverseCM.Factor  27 declarations
+InverseCM.Chains  11 declarations
+InverseCM.Necessary  23 declarations
+InverseCM.Layout  29 declarations
+InverseCM.Reserve  4 declarations
+InverseCM.Anchor  1 declarations
+InverseCM.Donors  5 declarations
+InverseCM.Transfer  26 declarations
+InverseCM.Finite  3 declarations
+InverseCM.Infinite  7 declarations
+InverseCM.Assemble  10 declarations
+InverseCM.Criterion  17 declarations
+InverseCM.Results  16 declarations
+InverseCM.Reduction  3 declarations
+InverseCM.Example  60 declarations
+InverseCM  0 declarations
+386 entries, 0 identical repeats
+PASS kernel replay, 21 modules, 386 declarations, 247 theorem declarations
+exit 0
+
+SHA-256 of verification inputs
+0171973530de74248adc8cd3650c7b853073a42c3f7e31864589d4d678455d36  InverseCM.lean
+0eed00cfb857bc046797e417b2a502c5d73d9eab41ad4afa65c81e7202638f02  InverseCM/Anchor.lean
+9f5a437e7c59efc9467037424ea819d03ef3452e5c62dbdd7e7452e01682a293  InverseCM/Assemble.lean
+af1627dba449a504319f3cb22a1c551341be51c459a1ae26a0484b5be8ec657a  InverseCM/Basic.lean
+29dee5cf3c1ac5bb7afc93650df1db70243ed1128bcab9e43e6969571d95adbf  InverseCM/Chains.lean
+0850693336c0b5091a0e7b7b02449a4f6f6c853d74f54cacba029906eb6dec5f  InverseCM/Criterion.lean
+e93e9ce1ca43c43ce8d056b79822fd5d42ef4c62bc212f4b36502cb6d3b61b24  InverseCM/Donors.lean
+977478e0c7a1745c9a8149c769803c4023aff56e0b57135071f2ecc1d895d807  InverseCM/Example.lean
+5edf157095e5b3fb123b4ed317dc836b970ab794b76ab525778f7f0dfe885e0c  InverseCM/Factor.lean
+97d483036f4e6ecab8135449b9706fe93c63a926de04004fbe8f0b9b998a3a30  InverseCM/Finite.lean
+4a55e59e42e2817c38f68987757b86703f69679968ed147f46a9afc052ebeac7  InverseCM/Green.lean
+fa89eb26d2d17a8b922a464cdd43e84b5ef6d499fd02c047be7ef17e4432182d  InverseCM/Ideals.lean
+e88fde945283ca3d9bb77e3f8209ae1a8b57e8123e9e0327e8089a11b99ab40d  InverseCM/Infinite.lean
+2704d1916e07757488e114ebbd194b00d3041a340fb4a3161d12898683725807  InverseCM/Intrinsic.lean
+216c5f53c5e6ef88f9f43332bfa84435044f3850084ebc947979887913b81859  InverseCM/Layout.lean
+2291a23655432dfce4d2bd01b2b4c036f8cc05021e58ccf07e1af0e60bf5ec3f  InverseCM/Necessary.lean
+9722ed8a63eae437e101e617736d556d51d9b8824f686186fa12f89ee90b4fac  InverseCM/Reduction.lean
+ceef0776ce0863a14fa236ff434834bcee2942d400c6398374f8703234f19df8  InverseCM/Reserve.lean
+d338570fa5be0f2b65d5a69c948a730b7d0ef964fdbacbf3938d42cf28e3b8ce  InverseCM/Results.lean
+44834d095208725f30671314fe17b04bd07c8ba169b035e24bee553e8ada12a8  InverseCM/Transfer.lean
+1426c17c7780c6234ae28e5b7dfbbf7bba30796727e1c2e24cf250aa99f3b014  InverseCM/Wide.lean
+aea00cfc3dd3b81835410853e7bd64193bcd321b30dc14500dbea7899da59951  Audit.lean
+f26c6a15a2ea148d34eb3558f35ce9c9724ece7a515e6b0ec0a974e8b04177e6  Replay.lean
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean-toolchain
+1c053befa64fcd6084dd8716e4f360c7e367ed7b4f2561ddfe386bb010c7cfd9  lakefile.toml
+8f004a48cb6a89095c12a5aa69e4dc98e6619ac76dbf520481a4b35567ec4b2c  lake-manifest.json
+d4885ad9aca8a12e859efda0bccda448e6cb78591317ba6fff90ebc5b6e324db  verify.py
+PASS all checks
