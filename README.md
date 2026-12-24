@@ -1,5 +1,7 @@
 # Complete mappings of inverse semigroups
 
+**Literature update · 24 December 2026.** The original proofs here use a finite row replacement test for sufficiency. The [follow-up development](https://github.com/QingCaiA/inverse-cm-row-replacement/tree/9f2d8292dc567091058bdf190cbd26d0c0dd3232/unconditional) supplies the unrestricted chain criterion by combining the reduction with the Hall–Paige theorem. Its six entry declarations were replayed relative to pinned compiled libraries. The files of this earlier archive are unchanged.
+
 [中文说明](README.zh-CN.md) · [Proof guide](NOTE.md) · [Claim index](CLAIMS.md) · [Priority review](PRIORITY.md) · [Verification](verification/check.txt)
 
 **Partial answer to [Araújo, Bentz, Cameron, Hendrey and Kinyon, Problem 15.2, p. 59](https://arxiv.org/pdf/2608.25092v1#page=59).** There is an unconditional necessary condition for every inverse semigroup. It is sufficient on a class strictly containing all Clifford semigroups. The remaining step in this approach reduces to a specified question about finite inverse semigroups.

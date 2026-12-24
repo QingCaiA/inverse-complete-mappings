@@ -1,5 +1,7 @@
 # Prior work and limits of the search
 
+**Literature update · 24 December 2026.** The original proofs here use a finite row replacement test for sufficiency. The [follow-up development](https://github.com/QingCaiA/inverse-cm-row-replacement/tree/9f2d8292dc567091058bdf190cbd26d0c0dd3232/unconditional) supplies the unrestricted chain criterion by combining the reduction with the Hall–Paige theorem. Its six entry declarations were replayed relative to pinned compiled libraries. The files of this earlier archive are unchanged.
+
 Review date **12 December 2026**. The comparison below follows the successful whole-project Lean build, axiom audit and kernel replay. The [claim index](CLAIMS.md) specifies the exact quantifiers. A date attached to a preprint version or Git commit is a timestamp of that record. It need not be its earliest public appearance.
 
 ## Dating the question
